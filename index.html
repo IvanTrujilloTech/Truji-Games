@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truji-Games | Plataforma de Minijuegos Deportivos Narrativos</title>
+  <!-- Favicon deportivo (Balón de fútbol) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+  <meta name="description" content="Elige tu táctica, gestiona tus estadísticas y conviértete en una leyenda del fútbol en Truji-Games, la plataforma de narrativa interactiva definitiva.">
+  <!-- CSS Personalizado -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header / Barra de Navegación
+       ========================================================================== -->
+  <header class="main-header" role="banner">
+    <div class="header-container">
+      <a href="#/" class="logo" aria-label="Inicio Truji Games">
+        <div class="logo-badge" aria-hidden="true">TG</div>
+        <h1 class="logo-text">Truji-<span>Games</span></h1>
+      </a>
+      <nav aria-label="Menú principal">
+        <a href="https://github.com/IvanTrujilloTech" class="creator-link" target="_blank" rel="noopener noreferrer">
+          ⚡ Creado por IvanTrujilloTech
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Contenedor Principal (SPA)
+       ========================================================================== -->
+  <main id="app-viewport" role="main">
+
+    <!-- 1. LANDING PAGE / HUB DE JUEGOS -->
+    <div id="hub-view" class="hub-container">
+      
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-title-id">
+        <div class="hero-tag">Toma de Decisiones</div>
+        <h2 id="hero-title-id" class="hero-title">
+          Elige tu táctica. <span>Busca la Gloria.</span>
+        </h2>
+        <p class="hero-subtitle">
+          Entra al vestuario, ponte las botas y define el rumbo de tu carrera deportiva en minijuegos narrativos donde cada respuesta cambia tu destino. ¿Estás listo para el pitido inicial?
+        </p>
+        <div class="hero-actions">
+          <button id="hero-explore-btn" class="btn-primary">
+            ⚽ Explorar la Cancha
+          </button>
+          <button id="hero-continue-btn" class="btn-secondary btn-continue hidden">
+            <!-- Cargado dinámicamente si hay localStorage -->
+          </button>
+        </div>
+      </section>
+
+      <!-- Catálogo de Juegos -->
+      <section id="catalog-section" class="catalog-section" aria-labelledby="catalog-title">
+        <div class="section-header">
+          <h2 id="catalog-title" class="section-title">Partidos de la Jornada</h2>
+          <p class="section-desc">Selecciona un partido para empezar a jugar. ¡Cuidado con no quemarte!</p>
+        </div>
+        
+        <div id="catalog-grid" class="catalog-grid">
+          <!-- Las tarjetas de juegos se renderizan dinámicamente con JS -->
+        </div>
+      </section>
+
+      <!-- Sección Próximamente -->
+      <section class="upcoming-section" aria-labelledby="upcoming-title">
+        <div class="upcoming-info">
+          <div class="upcoming-text">
+            <h3 id="upcoming-title">Próximas Jornadas</h3>
+            <p>Estamos diseñando más árboles de decisiones futboleras, fichajes polémicos y tandas de penaltis infartantes.</p>
+          </div>
+          <div class="upcoming-badge" aria-hidden="true">UEFA updates...</div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- 2. MOTOR DE JUEGOS NARRATIVOS (GAME ENGINE VIEW) -->
+    <div id="engine-view" class="engine-container hidden">
+      
+      <!-- Marcador de estadísticas en vivo (Scoreboard) -->
+      <section class="scoreboard" aria-label="Panel de Estadísticas del Jugador">
+        <div class="scoreboard-header">
+          <div class="scoreboard-live" aria-hidden="true">EN VIVO</div>
+          <div id="game-active-title" class="game-title-active">Cargando...</div>
+        </div>
+        
+        <div class="scoreboard-grid">
+          <!-- Fama / Postureo -->
+          <div class="stat-box">
+            <div class="stat-label-row">
+              <span class="stat-title" id="stat-fama-lbl">💨 El Postureo (Fama)</span>
+              <span class="stat-value" id="stat-fama-val" aria-describedby="stat-fama-lbl">30%</span>
+            </div>
+            <div class="stat-track">
+              <div id="stat-fama-bar" class="stat-fill bg-green" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          
+          <!-- Dinero / Pasta -->
+          <div class="stat-box">
+            <div class="stat-label-row">
+              <span class="stat-title" id="stat-dinero-lbl">💵 La Pasta (Dinero)</span>
+              <span class="stat-value" id="stat-dinero-val" aria-describedby="stat-dinero-lbl">10%</span>
+            </div>
+            <div class="stat-track">
+              <div id="stat-dinero-bar" class="stat-fill bg-green" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          
+          <!-- Físico / Fuelle -->
+          <div class="stat-box">
+            <div class="stat-label-row">
+              <span class="stat-title" id="stat-fisico-lbl">⚡ El Fuelle (Físico)</span>
+              <span class="stat-value" id="stat-fisico-val" aria-describedby="stat-fisico-lbl">80%</span>
+            </div>
+            <div class="stat-track">
+              <div id="stat-fisico-bar" class="stat-fill bg-green" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          
+          <!-- Paciencia / Lupa del Míster -->
+          <div class="stat-box">
+            <div class="stat-label-row">
+              <span class="stat-title" id="stat-paciencia-lbl">🔍 La Lupa del Míster</span>
+              <span class="stat-value" id="stat-paciencia-val" aria-describedby="stat-paciencia-lbl">50%</span>
+            </div>
+            <div class="stat-track">
+              <div id="stat-paciencia-bar" class="stat-fill bg-green" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel Central de Escena -->
+      <div class="game-workspace">
+        
+        <!-- Ilustración dinámica -->
+        <section class="illustration-panel" aria-label="Ilustración táctica de la escena">
+          <div id="scene-illustration-container">
+            <!-- El SVG se dibuja aquí desde illustrations.js -->
+          </div>
+        </section>
+
+        <!-- Narrativa e Interacción de Decisiones -->
+        <section class="narrative-panel" aria-labelledby="scene-title">
+          <!-- Título accesible oculto para lectores de pantalla -->
+          <h2 id="scene-title" class="sr-only" tabindex="-1">Paso Actual</h2>
+          
+          <!-- Texto narrativo del partido -->
+          <p id="scene-narrative-text" class="scene-narrative-text" aria-live="polite">
+            Cargando la situación en el campo...
+          </p>
+          
+          <!-- Lista de botones de decisiones -->
+          <nav class="choices-list" id="scene-choices-container" aria-label="Opciones de jugada">
+            <!-- Botones inyectados dinámicamente -->
+          </nav>
+        </section>
+
+      </div>
+    </div>
+
+
+    <!-- 3. TOLERANCIA A FALLOS (ERROR SCREEN FALLBACK) -->
+    <div id="error-view" class="error-container hidden">
+      <div class="error-icon" aria-hidden="true">⚠️</div>
+      <h2 id="error-title" class="error-title">¡Falta Grave!</h2>
+      <p id="error-details" class="error-desc">
+        Ocurrió un error inesperado al intentar cargar la escena del partido.
+      </p>
+      <button id="error-lobby-btn" class="btn-primary">
+        🏃‍♂️ Volver al Vestuario
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Contenedor flotante para los avisos del cambio de estadísticas -->
+  <div id="feedback-overlay" class="feedback-overlay-container" aria-live="assertive"></div>
+
+  <!-- ==========================================================================
+       Footer / Derechos de Autor
+       ========================================================================== -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-credits">
+        © 2026 <strong>Truji-Games</strong>. Todos los derechos reservados.
+      </div>
+      <div class="footer-portfolio">
+        Diseñado con pasión futbolera por 
+        <a href="https://github.com/IvanTrujilloTech" target="_blank" rel="noopener noreferrer">IvanTrujilloTech</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts Modulares -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Dependencias de Node
+node_modules/
+
+# Directorios de compilación / producción
+dist/
+dist-ssr/
+*.local
+
+# Caché e información local del entorno de desarrollo
+.vite/
+.eslintcache
+.parcel-cache
+.turbo
+.vercel
+.next/
+.nuxt/
+.output/
+
+# Logs de error y del sistema
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Configuraciones locales y variables de entorno
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
