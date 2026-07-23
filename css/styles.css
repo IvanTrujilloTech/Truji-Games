@@ -956,4 +956,941 @@ body {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+  primary-color: red;
 }
+
+/* ==========================================================================
+   Stickers de DEMO en Tarjetas (Cards)
+   ========================================================================== */
+.card-cover {
+  position: relative;
+}
+
+.demo-sticker {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  background: var(--accent-yellow);
+  color: var(--bg-primary);
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+  transform: rotate(3deg);
+  box-shadow: 0 0 12px var(--accent-yellow-glow);
+  border: 1px solid var(--text-primary);
+  animation: pulseSticker 1.5s infinite alternate;
+}
+
+@keyframes pulseSticker {
+  0% { transform: rotate(3deg) scale(1); }
+  100% { transform: rotate(3deg) scale(1.05); }
+}
+
+/* ==========================================================================
+   Modo Carrera - Formulario e Identidad (Onboarding)
+   ========================================================================== */
+.career-onboarding-panel {
+  width: 100%;
+}
+
+.onboarding-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .onboarding-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.onboarding-form-card, .onboarding-preview-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-chalk);
+  border-radius: 12px;
+  padding: 2.2rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.onboarding-preview-card {
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.form-group-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.form-group label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.form-group input, .form-group select {
+  background: #030712;
+  border: 2px solid var(--border-chalk);
+  color: var(--text-primary);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: var(--transition-fast);
+}
+
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--accent-green);
+  outline: none;
+  box-shadow: 0 0 10px var(--accent-green-glow);
+}
+
+/* ==========================================================================
+   Camiseta de Fútbol CSS/SVG (Jersey Back View)
+   ========================================================================== */
+.preview-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.preview-sub {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+
+.jersey-canvas {
+  width: 100%;
+  max-width: 220px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #030712;
+  border-radius: 8px;
+  border: 2px dashed var(--border-chalk);
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dibujamos la silueta y rayas de la camiseta con puros elementos CSS */
+.jersey-shirt-back {
+  position: relative;
+  width: 110px;
+  height: 150px;
+  /* Rayas verticales de fútbol verdes (Nike/Betis Style) */
+  background: linear-gradient(
+    90deg,
+    #10b981 0px, #10b981 22px,
+    #065f46 22px, #065f46 44px,
+    #10b981 44px, #10b981 66px,
+    #065f46 66px, #065f46 88px,
+    #10b981 88px, #10b981 110px
+  );
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+  border-left: 1px solid rgba(255,255,255,0.15);
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Manga izquierda inclinada */
+.jersey-shirt-back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -22px;
+  width: 24px;
+  height: 50px;
+  background: #10b981;
+  border-radius: 6px 0 0 6px;
+  transform: rotate(28deg);
+  transform-origin: top right;
+  border-left: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Manga derecha inclinada */
+.jersey-shirt-back::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -22px;
+  width: 24px;
+  height: 50px;
+  background: #10b981;
+  border-radius: 0 6px 6px 0;
+  transform: rotate(-28deg);
+  transform-origin: top left;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Dorsal Apellido */
+.jersey-back-name {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+  text-transform: uppercase;
+}
+
+/* Dorsal Número */
+.jersey-back-number {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 3.4rem;
+  line-height: 1;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+}
+
+/* ==========================================================================
+   Modo Carrera - Dashboard (Rediseño de 2 Columnas)
+   ========================================================================== */
+.career-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .career-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.career-main-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* Ficha de ID del Jugador Modernizada */
+.player-id-card-modern {
+  background: #181922;
+  border: 2px solid var(--border-chalk);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+
+.id-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@media (max-width: 500px) {
+  .id-card-top {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 1rem;
+  }
+}
+
+/* OVR Badge */
+.id-ovr-box {
+  background: #d97706; /* Naranja/marrón de la captura */
+  border-radius: 8px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px var(--accent-yellow-glow);
+}
+
+.id-ovr-label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  opacity: 0.8;
+  letter-spacing: 0.5px;
+}
+
+.id-ovr-num {
+  font-size: 1.9rem;
+  font-weight: 900;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+/* Info del Centro */
+.id-middle-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.id-badge-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+@media (max-width: 500px) {
+  .id-badge-row {
+    justify-content: center;
+  }
+}
+
+.id-country-flag {
+  background: #ef4444; /* Rojo */
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.id-badge-pos {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.id-number-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.id-club-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 500px) {
+  .id-club-row {
+    justify-content: center;
+  }
+}
+
+.id-club-emblem {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.id-club-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+/* Info de la Derecha */
+.id-right-info {
+  display: flex;
+  gap: 1.25rem;
+}
+
+@media (max-width: 500px) {
+  .id-right-info {
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+
+.id-age-box, .id-value-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+@media (max-width: 500px) {
+  .id-age-box, .id-value-box {
+    align-items: center;
+  }
+}
+
+.id-meta-lbl {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.id-meta-val {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fff;
+  margin-top: 0.1rem;
+}
+
+/* ==========================================================================
+   Fila de Estadísticas de la Temporada Actual
+   ========================================================================== */
+.career-season-stats-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.season-stat-box {
+  flex: 1;
+  background: #181922;
+  border: 2px solid var(--border-chalk);
+  border-radius: 8px;
+  padding: 0.6rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.season-stat-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.season-stat-val-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.stat-icon {
+  font-size: 1rem;
+}
+
+.season-stat-num {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Vitrina de Trofeos
+   ========================================================================== */
+.career-trophy-cabinet {
+  background: #181922;
+  border: 2px solid var(--border-chalk);
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.cabinet-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.trophy-list-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.empty-cabinet {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.trophy-item {
+  font-size: 1.25rem;
+  cursor: help;
+  filter: drop-shadow(0 0 4px var(--accent-yellow-glow));
+}
+
+/* ==========================================================================
+   Espacio de Dilemas e Interacción
+   ========================================================================== */
+.career-workspace-box {
+  background: var(--bg-card);
+  border: 2px solid var(--border-chalk);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.career-event-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (max-width: 680px) {
+  .career-event-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.career-event-svg-panel {
+  background: #030712;
+  border: 2px solid var(--border-chalk);
+  border-radius: 8px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+}
+
+.career-event-svg-panel svg {
+  width: 100%;
+  height: 100%;
+}
+
+.career-event-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.btn-retire {
+  border-color: rgba(239, 68, 68, 0.25);
+  color: var(--text-muted);
+}
+
+.btn-retire:hover {
+  border-color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.05);
+  color: #fff;
+  box-shadow: 0 4px 15px var(--accent-red-glow);
+}
+
+/* ==========================================================================
+   Mercado de Fichajes y Ofertas (Estilo Original)
+   ========================================================================== */
+.market-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--accent-yellow);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+  filter: drop-shadow(0 0 10px var(--accent-yellow-glow));
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.offer-card {
+  background: #020617;
+  border: 2px solid var(--border-chalk);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: var(--transition-fast);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-green);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+}
+
+.offer-club-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.offer-badge-type {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid var(--accent-yellow);
+  color: var(--accent-yellow);
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  align-self: start;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.offer-club-name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.offer-card-emblem {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  margin: 0.25rem auto;
+}
+
+.offer-details {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.offer-details strong {
+  color: var(--text-primary);
+}
+
+.offer-reject {
+  border-style: dashed;
+}
+
+.offer-reject:hover {
+  border-color: var(--accent-yellow);
+  border-style: solid;
+  box-shadow: 0 8px 20px var(--accent-yellow-glow);
+}
+
+/* ==========================================================================
+   Pantalla de Retiro / Final
+   ========================================================================== */
+.retirement-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--accent-yellow);
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 10px var(--accent-yellow-glow));
+}
+
+.retirement-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.jersey-final-badge {
+  animation: floatJersey 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatJersey {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+.retirement-val-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.retirement-val-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.retirement-stats-grid {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 540px;
+  margin: 1rem 0;
+}
+
+@media (max-width: 480px) {
+  .retirement-stats-grid {
+    flex-direction: column;
+  }
+}
+
+.stat-box-ret {
+  flex: 1;
+  background: #030712;
+  border: 2px solid var(--border-chalk);
+  border-radius: 8px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.stat-lbl-ret {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.stat-val-ret {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 950;
+}
+
+.retirement-history {
+  width: 100%;
+  border-top: 1px solid var(--border-chalk);
+  padding-top: 1.5rem;
+  text-align: left;
+}
+
+.retirement-history h5 {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-green);
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.history-timeline {
+  background: #030712;
+  border: 1px solid var(--border-chalk);
+  border-radius: 8px;
+  padding: 1.25rem;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.timeline-club {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.timeline-arrow {
+  color: var(--accent-green);
+  font-weight: 900;
+  padding: 0 0.25rem;
+}
+
+.btn-active-career {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.btn-active-career:hover {
+  background: rgba(245, 158, 11, 0.05);
+}
+
+/* ==========================================================================
+   Línea de Tiempo del Historial de Carrera (Columna Derecha)
+   ========================================================================== */
+.career-history-sidebar {
+  background: #181922;
+  border: 2px solid var(--border-chalk);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  align-self: stretch;
+}
+
+.timeline-header-row {
+  display: grid;
+  grid-template-columns: 50px 1.6fr 52px 50px 50px 50px;
+  align-items: center;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border-chalk);
+  padding-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.timeline-rows-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-y: auto;
+  max-height: 480px;
+  padding-right: 0.25rem;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 50px 1.6fr 52px 50px 50px 50px;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px solid var(--border-chalk);
+  border-radius: 8px;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.85rem;
+  transition: var(--transition-fast);
+}
+
+.timeline-row.active {
+  background: rgba(16, 185, 129, 0.04);
+  border-color: var(--accent-green);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+}
+
+.timeline-row.completed {
+  background: rgba(255, 255, 255, 0.01);
+  border-color: var(--border-chalk);
+}
+
+.timeline-row.empty {
+  opacity: 0.45;
+  border-style: dotted;
+}
+
+.tl-age-box {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 0.95rem;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  margin: 0 auto;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.timeline-row.active .tl-age-box {
+  background: #ef4444; /* Rojo para marcar el actual */
+}
+
+.timeline-row.completed .tl-age-box {
+  background: #374151; /* Gris oscuro para el pasado */
+}
+
+.timeline-row.empty .tl-age-box {
+  background: #1f2937;
+  color: rgba(255,255,255,0.3);
+  box-shadow: none;
+}
+
+.tl-club-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  padding-left: 0.5rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tl-club-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.tl-club-placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+  font-style: italic;
+  font-size: 0.8rem;
+}
+
+.tl-ovr-pill {
+  background: #d97706;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 0 auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.tl-stat-num {
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+

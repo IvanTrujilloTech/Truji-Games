@@ -321,7 +321,10 @@ function updateStatsUI() {
 /**
  * Crea una notificación flotante arriba de la pantalla con los cambios de estadísticas.
  */
-function showFloatingFeedback(message, changes) {
+export function showFloatingFeedback(message, changes) {
+  const container = document.getElementById('feedback-overlay');
+  if (!container) return;
+  
   // Eliminamos cualquier toast anterior para no acumular basura
   const existing = document.querySelector('.floating-feedback');
   if (existing) existing.remove();
@@ -333,7 +336,7 @@ function showFloatingFeedback(message, changes) {
     <div class="feedback-changes">${changes.join(' | ')}</div>
   `;
 
-  DOM.feedbackContainer.appendChild(toast);
+  container.appendChild(toast);
 
   // Lo borramos automáticamente después de 3.5 segundos con animación de salida
   setTimeout(() => {

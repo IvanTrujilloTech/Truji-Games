@@ -34,3 +34,6 @@ lerna-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Recursos estáticos binarios (logos de clubes - se gestionan manualmente en disco)
+public/assets/logos/

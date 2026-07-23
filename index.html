@@ -51,21 +51,39 @@
             ⚽ Explorar la Cancha
           </button>
           <button id="hero-continue-btn" class="btn-secondary btn-continue hidden">
-            <!-- Cargado dinámicamente si hay localStorage -->
+            <!-- Cargado dinámicamente si hay localStorage de Demo -->
+          </button>
+          <button id="hero-continue-career-btn" class="btn-secondary btn-continue btn-active-career hidden">
+            <!-- Cargado dinámicamente si hay localStorage de Carrera -->
           </button>
         </div>
       </section>
 
       <!-- Catálogo de Juegos -->
-      <section id="catalog-section" class="catalog-section" aria-labelledby="catalog-title">
-        <div class="section-header">
-          <h2 id="catalog-title" class="section-title">Partidos de la Jornada</h2>
-          <p class="section-desc">Selecciona un partido para empezar a jugar. ¡Cuidado con no quemarte!</p>
-        </div>
+      <section id="catalog-section" class="catalog-section" aria-label="Catálogo de partidos">
         
-        <div id="catalog-grid" class="catalog-grid">
-          <!-- Las tarjetas de juegos se renderizan dinámicamente con JS -->
+        <!-- Juegos Completos -->
+        <div class="catalog-group">
+          <div class="section-header">
+            <h2 id="catalog-title-complete" class="section-title">Juegos Completos</h2>
+            <p class="section-desc">Simulaciones deportivas completas con base de datos, progresión de personaje y mercados de fichajes.</p>
+          </div>
+          <div id="catalog-grid-complete" class="catalog-grid" style="margin-bottom: 3.5rem;">
+            <!-- Modo Carrera se inyecta aquí -->
+          </div>
         </div>
+
+        <!-- Demos de Historias -->
+        <div class="catalog-group">
+          <div class="section-header">
+            <h2 id="catalog-title-demo" class="section-title">Demos Disponibles</h2>
+            <p class="section-desc">Pruébalo gratis. Partidos puntuales cargados de decisiones rápidas de 5 minutos.</p>
+          </div>
+          <div id="catalog-grid-demo" class="catalog-grid">
+            <!-- Demos (Debut y Penales) se inyectan aquí -->
+          </div>
+        </div>
+
       </section>
 
       <!-- Sección Próximamente -->
@@ -142,7 +160,7 @@
       <div class="game-workspace">
         
         <!-- Ilustración dinámica -->
-        <section class="illustration-panel" aria-label="Ilustración táctica de la escena">
+        <section class="illustration-panel" aria-label="Ilustración de la escena">
           <div id="scene-illustration-container">
             <!-- El SVG se dibuja aquí desde illustrations.js -->
           </div>
@@ -150,7 +168,6 @@
 
         <!-- Narrativa e Interacción de Decisiones -->
         <section class="narrative-panel" aria-labelledby="scene-title">
-          <!-- Título accesible oculto para lectores de pantalla -->
           <h2 id="scene-title" class="sr-only" tabindex="-1">Paso Actual</h2>
           
           <!-- Texto narrativo del partido -->
@@ -168,7 +185,215 @@
     </div>
 
 
-    <!-- 3. TOLERANCIA A FALLOS (ERROR SCREEN FALLBACK) -->
+    <!-- 3. NUEVA VISTA MODO CARRERA (#CAREER-VIEW) -->
+    <div id="career-view" class="engine-container hidden">
+      
+      <!-- PANTALLA 1: ONBOARDING / CREACIÓN DE FICHA -->
+      <section id="career-onboarding" class="career-onboarding-panel" aria-labelledby="onboarding-title">
+        <div class="onboarding-grid">
+          <!-- Formulario de Configuración -->
+          <div class="onboarding-form-card">
+            <h2 id="onboarding-title" class="section-title" style="margin-bottom:1.5rem;">Crea tu Futbolista</h2>
+            
+            <div class="form-group">
+              <label for="career-input-name">Apellido en la Camiseta</label>
+              <input type="text" id="career-input-name" maxlength="12" placeholder="Ej. GARCÍA">
+            </div>
+
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="career-input-num">Dorsal (1-99)</label>
+                <input type="number" id="career-input-num" min="1" max="99" value="10">
+              </div>
+              <div class="form-group">
+                <label for="career-input-foot">Pierna Hábil</label>
+                <select id="career-input-foot">
+                  <option value="Derecha">Derecha</option>
+                  <option value="Izquierda">Izquierda</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="career-input-pos">Posición</label>
+                <select id="career-input-pos">
+                  <option value="DC">Delantero Centro (DC)</option>
+                  <option value="MCO">Mediapunta (MCO)</option>
+                  <option value="ED">Extremo Derecho (ED)</option>
+                  <option value="EI">Extremo Izquierdo (EI)</option>
+                  <option value="MC">Mediocentro (MC)</option>
+                  <option value="DFC">Defensa Central (DFC)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="career-input-nat">Nacionalidad</label>
+                <select id="career-input-nat">
+                  <option value="España">España 🇪🇸</option>
+                  <option value="Argentina">Argentina 🇦🇷</option>
+                  <option value="Brasil">Brasil 🇧🇷</option>
+                  <option value="Francia">Francia 🇫🇷</option>
+                  <option value="Italia">Italia 🇮🇹</option>
+                  <option value="Portugal">Portugal 🇵🇹</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="career-start-btn" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">
+              🏃‍♂️ Saltar al Terreno de Juego
+            </button>
+          </div>
+
+          <!-- Previsualización de Camiseta 3D/CSS -->
+          <div class="onboarding-preview-card">
+            <h3 class="preview-title">Tu Camiseta Oficial</h3>
+            <div class="jersey-canvas">
+              <div class="jersey-shirt-back">
+                <div class="jersey-stripe stripe-1"></div>
+                <div class="jersey-stripe stripe-2"></div>
+                <div class="jersey-stripe stripe-3"></div>
+                <div id="jersey-name-preview" class="jersey-back-name">GARCÍA</div>
+                <div id="jersey-number-preview" class="jersey-back-number">10</div>
+              </div>
+            </div>
+            <p class="preview-sub">Camiseta titular del club de filiales (Tier 4)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 2: DASHBOARD DE MODO CARRERA (Rediseñado con Historial y Timeline) -->
+      <div id="career-dashboard" class="career-dashboard-grid hidden">
+        
+        <!-- COLUMNA IZQUIERDA: PANEL DEL JUGADOR Y ACCIONES -->
+        <div class="career-main-panel">
+          
+          <!-- Ficha de ID del Jugador (Match con la captura) -->
+          <div class="player-id-card-modern">
+            <div class="id-card-top">
+              <!-- OVR Badge -->
+              <div class="id-ovr-box">
+                <span class="id-ovr-label">OVR</span>
+                <span id="metric-ovr-val" class="id-ovr-num">62</span>
+              </div>
+              
+              <!-- Info del Centro -->
+              <div class="id-middle-info">
+                <div class="id-badge-row">
+                  <span id="id-country-badge" class="id-country-flag">ESP</span>
+                  <span id="id-player-pos" class="id-badge-pos">MCO</span>
+                  <span id="id-jersey-number-badge" class="id-number-badge">#10</span>
+                </div>
+                <!-- Club Actual con Logo -->
+                <div class="id-club-row">
+                  <img id="id-club-logo" class="id-club-emblem" src="" alt="Club Logo" onerror="window.handleLogoError ? window.handleLogoError(this) : this.style.display='none'">
+                  <span id="id-club-val" class="id-club-name">Cargando...</span>
+                </div>
+              </div>
+              
+              <!-- Info de la Derecha -->
+              <div class="id-right-info">
+                <div class="id-age-box">
+                  <span class="id-meta-lbl">EDAD</span>
+                  <span id="id-age-val" class="id-meta-val">17</span>
+                </div>
+                <div class="id-value-box">
+                  <span class="id-meta-lbl">VALOR</span>
+                  <span id="metric-value-val" class="id-meta-val">500.000 €</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila de Estadísticas de la Temporada Actual -->
+          <div class="career-season-stats-row">
+            <div class="season-stat-box">
+              <span class="season-stat-lbl">PJ</span>
+              <div class="season-stat-val-container">
+                <span class="stat-icon text-green">🏟️</span>
+                <span id="id-pj-val" class="season-stat-num">0</span>
+              </div>
+            </div>
+            <div class="season-stat-box">
+              <span class="season-stat-lbl">GLS</span>
+              <div class="season-stat-val-container">
+                <span class="stat-icon">⚽</span>
+                <span id="id-gls-val" class="season-stat-num">0</span>
+              </div>
+            </div>
+            <div class="season-stat-box">
+              <span class="season-stat-lbl">AST</span>
+              <div class="season-stat-val-container">
+                <span class="stat-icon text-yellow">👟</span>
+                <span id="id-ast-val" class="season-stat-num">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vitrina de Trofeos -->
+          <div class="career-trophy-cabinet">
+            <span class="cabinet-title">Vitrina de Trofeos</span>
+            <div id="id-trophy-list" class="trophy-list-container">
+              <span class="empty-cabinet">🏆 VITRINA VACÍA</span>
+            </div>
+          </div>
+
+          <!-- Bloque de Dilemas (Pantalla 3) -->
+          <div id="career-event-container" class="career-workspace-box">
+            <h2 id="career-scene-title" class="sr-only" tabindex="-1">Dilema de la Temporada</h2>
+            
+            <div class="career-event-layout">
+              <!-- SVG del evento -->
+              <div id="career-event-illustration" class="career-event-svg-panel">
+                <!-- Inyectado dinámicamente -->
+              </div>
+              <!-- Textos y decisiones -->
+              <div class="career-event-content">
+                <p id="career-event-text" class="scene-narrative-text">
+                  Preparando el inicio de la temporada...
+                </p>
+                <div id="career-event-choices" class="choices-list">
+                  <!-- Botones inyectados dinámicamente -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque de Mercado de Fichajes (Pantalla 4) -->
+          <div id="career-market-container" class="career-workspace-box hidden">
+            <!-- Generado dinámicamente por el motor de ofertas -->
+          </div>
+
+          <!-- Bloque de Retiro (Pantalla 5) -->
+          <div id="career-retirement-container" class="career-workspace-box hidden">
+            <!-- Generado dinámicamente por el motor de retiro -->
+          </div>
+
+          <button id="career-retire-early-btn" class="btn-secondary btn-retire" style="width: 100%; margin-top: 1.5rem;">
+            🚪 Abandonar Carrera (Volver al Hub)
+          </button>
+        </div>
+
+        <!-- COLUMNA DERECHA: HISTORIAL TIMELINE DE CLUBES Y ESTADÍSTICAS -->
+        <aside class="career-history-sidebar" aria-label="Historial de la carrera">
+          <div class="timeline-header-row">
+            <span class="tl-lbl-edad">EDAD</span>
+            <span class="tl-lbl-club">CLUB</span>
+            <span class="tl-lbl-ovr">OVR</span>
+            <span class="tl-lbl-pj">PJ</span>
+            <span class="tl-lbl-gls">GLS</span>
+            <span class="tl-lbl-ast">AST</span>
+          </div>
+          <div id="career-timeline-list" class="timeline-rows-container">
+            <!-- Fila de historial inyectada dinámicamente para edades 17 a 22 -->
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+
+
+    <!-- 4. TOLERANCIA A FALLOS (ERROR SCREEN FALLBACK) -->
     <div id="error-view" class="error-container hidden">
       <div class="error-icon" aria-hidden="true">⚠️</div>
       <h2 id="error-title" class="error-title">¡Falta Grave!</h2>
