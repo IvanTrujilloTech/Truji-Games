@@ -197,7 +197,7 @@
             
             <div class="form-group">
               <label for="career-input-name">Apellido en la Camiseta</label>
-              <input type="text" id="career-input-name" maxlength="12" placeholder="Ej. GARCÍA">
+              <input type="text" id="career-input-name" maxlength="12" placeholder="APELLIDO">
             </div>
 
             <div class="form-group-row">
@@ -214,29 +214,24 @@
               </div>
             </div>
 
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="career-input-pos">Posición</label>
-                <select id="career-input-pos">
-                  <option value="DC">Delantero Centro (DC)</option>
-                  <option value="MCO">Mediapunta (MCO)</option>
-                  <option value="ED">Extremo Derecho (ED)</option>
-                  <option value="EI">Extremo Izquierdo (EI)</option>
-                  <option value="MC">Mediocentro (MC)</option>
-                  <option value="DFC">Defensa Central (DFC)</option>
-                </select>
+            <!-- Selector de posición como campo de fútbol -->
+            <div class="form-group">
+              <label>Posición en el Campo</label>
+              <div id="career-field-picker" class="field-picker" role="radiogroup" aria-label="Selecciona tu posición">
+                <!-- Generado dinámicamente por careerEngine.js -->
               </div>
-              <div class="form-group">
-                <label for="career-input-nat">Nacionalidad</label>
-                <select id="career-input-nat">
-                  <option value="España">España 🇪🇸</option>
-                  <option value="Argentina">Argentina 🇦🇷</option>
-                  <option value="Brasil">Brasil 🇧🇷</option>
-                  <option value="Francia">Francia 🇫🇷</option>
-                  <option value="Italia">Italia 🇮🇹</option>
-                  <option value="Portugal">Portugal 🇵🇹</option>
-                </select>
+              <div id="career-pos-label" class="field-pos-label">Elige tu posición en el campo</div>
+              <input type="hidden" id="career-input-pos" value="MCO">
+            </div>
+
+            <div class="form-group country-picker-group">
+              <label for="career-nat-search">Nacionalidad (Europa)</label>
+              <div class="country-input-wrapper">
+                <input type="text" id="career-nat-search" placeholder="Escribe para buscar país (ej. España, Italia...)" autocomplete="off">
+                <span class="country-search-icon">🔍</span>
               </div>
+              <div id="country-results-list" class="country-results-dropdown hidden"></div>
+              <input type="hidden" id="career-input-nat" value="España">
             </div>
 
             <button id="career-start-btn" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">
@@ -252,14 +247,31 @@
                 <div class="jersey-stripe stripe-1"></div>
                 <div class="jersey-stripe stripe-2"></div>
                 <div class="jersey-stripe stripe-3"></div>
-                <div id="jersey-name-preview" class="jersey-back-name">GARCÍA</div>
+                <div id="jersey-name-preview" class="jersey-back-name jersey-placeholder">APELLIDO</div>
                 <div id="jersey-number-preview" class="jersey-back-number">10</div>
               </div>
             </div>
-            <p class="preview-sub">Camiseta titular del club de filiales (Tier 4)</p>
+            <p class="preview-sub">Camiseta oficial de tu selección nacional</p>
           </div>
         </div>
       </section>
+
+      <!-- PANTALLA 1.5: SELECCIÓN DE CLUB INICIAL -->
+      <section id="career-initial-offers" class="career-onboarding-panel hidden" aria-labelledby="initial-offers-title">
+        <div class="onboarding-form-card" style="width: 100%; max-width: 900px; margin: 0 auto;">
+          <h2 id="initial-offers-title" class="section-title" style="text-align: center; margin-bottom: 0.5rem;">
+            📋 Primeras Ofertas Profesionales
+          </h2>
+          <p class="preview-sub" style="text-align: center; margin-bottom: 1.5rem;">
+            Tu agente te ha conseguido 3 ofertas para arrancar tu carrera futbolística. Elige tu primer club:
+          </p>
+
+          <div id="initial-offers-grid" class="offers-grid">
+            <!-- Inyectado dinámicamente -->
+          </div>
+        </div>
+      </section>
+
 
       <!-- PANTALLA 2: DASHBOARD DE MODO CARRERA (Rediseñado con Historial y Timeline) -->
       <div id="career-dashboard" class="career-dashboard-grid hidden">
@@ -314,16 +326,16 @@
               </div>
             </div>
             <div class="season-stat-box">
-              <span class="season-stat-lbl">GLS</span>
+              <span id="stat-col1-lbl" class="season-stat-lbl">GLS</span>
               <div class="season-stat-val-container">
-                <span class="stat-icon">⚽</span>
+                <span id="stat-col1-icon" class="stat-icon">⚽</span>
                 <span id="id-gls-val" class="season-stat-num">0</span>
               </div>
             </div>
             <div class="season-stat-box">
-              <span class="season-stat-lbl">AST</span>
+              <span id="stat-col2-lbl" class="season-stat-lbl">AST</span>
               <div class="season-stat-val-container">
-                <span class="stat-icon text-yellow">👟</span>
+                <span id="stat-col2-icon" class="stat-icon text-yellow">👟</span>
                 <span id="id-ast-val" class="season-stat-num">0</span>
               </div>
             </div>

@@ -1067,6 +1067,181 @@ body {
   box-shadow: 0 0 10px var(--accent-green-glow);
 }
 
+/* Buscador de País (Combobox) */
+.country-picker-group {
+  position: relative;
+}
+
+.country-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.country-input-wrapper input {
+  width: 100%;
+  padding-right: 2.5rem;
+}
+
+.country-search-icon {
+  position: absolute;
+  right: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.country-results-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #0d1527;
+  border: 2px solid var(--accent-green);
+  border-radius: 8px;
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+}
+
+.country-option-item {
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.country-option-item:last-child {
+  border-bottom: none;
+}
+
+.country-option-item:hover, .country-option-item.active {
+  background: rgba(74, 222, 128, 0.18);
+  color: #4ade80;
+}
+
+.country-option-flag {
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+
+/* ==========================================================================
+   Campo de Fútbol Interactivo — Selector de Posición
+   ========================================================================== */
+.field-picker {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 200px;
+  background:
+    linear-gradient(180deg, #1a4a1a 0%, #2d6a2d 50%, #1a4a1a 100%);
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.2);
+  overflow: hidden;
+  margin: 0.5rem auto;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.4);
+}
+
+/* Rayas verticales del campo */
+.field-picker::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 39px,
+    rgba(255,255,255,0.04) 39px,
+    rgba(255,255,255,0.04) 40px
+  );
+  pointer-events: none;
+}
+
+/* Línea central horizontal */
+.field-picker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  pointer-events: none;
+}
+
+/* Cada fila del campo */
+.field-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+/* Nodo de posición clicable */
+.field-pos-node {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.45);
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-transform: uppercase;
+  user-select: none;
+  backdrop-filter: blur(4px);
+}
+
+.field-pos-node:hover {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.2);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+}
+
+.field-pos-node.selected {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.35);
+  transform: scale(1.2);
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.7), 0 0 6px rgba(34, 197, 94, 0.5);
+  color: #fff;
+}
+
+/* Etiqueta de posición seleccionada debajo del campo */
+.field-pos-label {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4ade80;
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  min-height: 1.2rem;
+  margin-top: 0.35rem;
+}
+
 /* ==========================================================================
    Camiseta de Fútbol CSS/SVG (Jersey Back View)
    ========================================================================== */
@@ -1105,19 +1280,21 @@ body {
   position: relative;
   width: 110px;
   height: 150px;
-  /* Rayas verticales de fútbol verdes (Nike/Betis Style) */
+  --jersey-primary: #10b981;
+  --jersey-secondary: #065f46;
   background: linear-gradient(
     90deg,
-    #10b981 0px, #10b981 22px,
-    #065f46 22px, #065f46 44px,
-    #10b981 44px, #10b981 66px,
-    #065f46 66px, #065f46 88px,
-    #10b981 88px, #10b981 110px
+    var(--jersey-primary) 0px, var(--jersey-primary) 22px,
+    var(--jersey-secondary) 22px, var(--jersey-secondary) 44px,
+    var(--jersey-primary) 44px, var(--jersey-primary) 66px,
+    var(--jersey-secondary) 66px, var(--jersey-secondary) 88px,
+    var(--jersey-primary) 88px, var(--jersey-primary) 110px
   );
   border-radius: 12px 12px 0 0;
   box-shadow: 0 10px 20px rgba(0,0,0,0.6);
   border-left: 1px solid rgba(255,255,255,0.15);
   border-right: 1px solid rgba(255,255,255,0.15);
+  transition: background 0.4s ease;
 }
 
 /* Manga izquierda inclinada */
@@ -1128,7 +1305,7 @@ body {
   left: -22px;
   width: 24px;
   height: 50px;
-  background: #10b981;
+  background: var(--jersey-primary);
   border-radius: 6px 0 0 6px;
   transform: rotate(28deg);
   transform-origin: top right;
@@ -1143,7 +1320,7 @@ body {
   right: -22px;
   width: 24px;
   height: 50px;
-  background: #10b981;
+  background: var(--jersey-primary);
   border-radius: 0 6px 6px 0;
   transform: rotate(-28deg);
   transform-origin: top left;
@@ -1164,6 +1341,11 @@ body {
   letter-spacing: 1.5px;
   text-shadow: 0 2px 4px rgba(0,0,0,0.9);
   text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.jersey-back-name.jersey-placeholder {
+  color: rgba(255,255,255,0.35);
+  font-style: italic;
 }
 
 /* Dorsal Número */
@@ -1771,7 +1953,7 @@ body {
 
 .timeline-header-row {
   display: grid;
-  grid-template-columns: 50px 1.6fr 52px 50px 50px 50px;
+  grid-template-columns: 62px 1.5fr 42px 42px 42px 42px;
   align-items: center;
   text-align: center;
   font-size: 0.7rem;
@@ -1793,7 +1975,7 @@ body {
 
 .timeline-row {
   display: grid;
-  grid-template-columns: 50px 1.6fr 52px 50px 50px 50px;
+  grid-template-columns: 62px 1.5fr 42px 42px 42px 42px;
   align-items: center;
   text-align: center;
   background: rgba(255, 255, 255, 0.02);
@@ -1823,9 +2005,12 @@ body {
 .tl-age-box {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: 0.95rem;
-  width: 30px;
-  height: 30px;
+  font-size: 0.75rem;
+  width: auto;
+  min-width: 52px;
+  height: 26px;
+  padding: 0 4px;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
